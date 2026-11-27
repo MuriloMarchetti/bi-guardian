@@ -26,13 +26,15 @@ if arquivo:
 
     try:
 
-        # Carregar arquivo
+        # =====================
+        # LEITURA DO ARQUIVO
+        # =====================
+
         if arquivo.name.endswith(".csv"):
             df = pd.read_csv(arquivo)
         else:
             df = pd.read_excel(arquivo)
 
-        # Análise
         resultado = analisar_dataframe(df)
 
         # =====================
@@ -74,7 +76,7 @@ if arquivo:
             )
 
         # =====================
-        # TABELA DE NULOS
+        # NULOS POR COLUNA
         # =====================
 
         st.subheader("Nulos por Coluna")
@@ -105,8 +107,8 @@ if arquivo:
             tabela_nulos,
             x="Coluna",
             y="Nulos",
-            title="Quantidade de Nulos por Coluna",
-            text="Nulos"
+            text="Nulos",
+            title="Quantidade de Nulos por Coluna"
         )
 
         st.plotly_chart(
@@ -115,43 +117,85 @@ if arquivo:
         )
 
         # =====================
+        # PERFIL DAS COLUNAS
+        # =====================
+
+        st.subheader(
+            "Perfil das Colunas"
+        )
+
+        st.dataframe(
+            resultado["perfil_colunas"],
+            use_container_width=True
+        )
+
+        # =====================
         # DIAGNÓSTICO
         # =====================
 
-        st.subheader("Diagnóstico")
+        st.subheader(
+            "Diagnóstico"
+        )
 
-        for _, linha in tabela_nulos.iterrows():
+        for _, linha in resultado[
+            "perfil_colunas"
+        ].iterrows():
 
-            percentual = linha["% Nulos"]
+            categoria = linha["Categoria"]
 
-            if percentual >= 70:
+            if categoria == "Crítica":
+
                 st.error(
-                    f"🚨 {linha['Coluna']} possui {percentual}% de valores nulos"
+                    f"🚨 {linha['Coluna']} possui {linha['% Nulos']}% de nulos"
                 )
 
-            elif percentual >= 30:
-                st.warning(
-                    f"⚠️ {linha['Coluna']} possui {percentual}% de valores nulos"
-                )
+            elif categoria == "Possível Chave":
 
-            else:
                 st.success(
-                    f"✅ {linha['Coluna']} possui {percentual}% de valores nulos"
+                    f"🔑 {linha['Coluna']} pode ser uma chave"
                 )
+
+            elif categoria == "Possível Dimensão":
+
+                st.info(
+                    f"📚 {linha['Coluna']} pode ser uma dimensão"
+                )
+
+            elif categoria == "Possível Medida":
+
+                st.success(
+                    f"📊 {linha['Coluna']} pode ser uma medida"
+                )
+
+        # =====================
+        # POWER BI ADVISOR
+        # =====================
+
+        st.subheader(
+            "Power BI Advisor"
+        )
+
+        for sugestao in resultado["sugestoes"]:
+
+            st.info(
+                sugestao
+            )
 
         # =====================
         # PREVIEW
         # =====================
 
-        st.subheader("Preview da Base")
+        st.subheader(
+            "Preview da Base"
+        )
 
         st.dataframe(
             df.head(20),
             use_container_width=True
         )
 
-    except Exception as erro:
+    except Exception as e:
 
         st.error(
-            f"Erro: {erro}"
+            f"Erro ao processar o arquivo: {e}"
         )

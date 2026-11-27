@@ -1,6 +1,21 @@
-contrato,gerente,valor,cidade
-123,Joao,1000,
-123,Joao,1000,
-124,,2000,
-125,Maria,,Curitiba
-126,,1500,
+contrato,gerente,valor,cidade,status,data_aceite,categoria,departamento
+1001,Ana,1500,Curitiba,Ativo,2026-01-10,Software,TI
+1002,Carlos,2200,São Paulo,Ativo,2026-01-12,Hardware,Infra
+1003,Mariana,1800,Rio de Janeiro,Ativo,2026-01-15,Software,TI
+1004,,2500,,Ativo,2026-01-18,Consultoria,Projetos
+1005,João,3000,Curitiba,Ativo,2026-01-20,Software,TI
+1006,João,3000,Curitiba,Ativo,2026-01-20,Software,TI
+1007,Fernanda,1750,Belo Horizonte,Inativo,2026-01-25,Consultoria,Projetos
+1008,,1900,,Ativo,2026-02-01,Hardware,Infra
+1009,Paulo,2100,Porto Alegre,Ativo,2026-02-03,Hardware,Infra
+1010,Camila,,Florianópolis,Ativo,2026-02-06,Software,TI
+1011,Rafael,3500,,Ativo,2026-02-10,Consultoria,Projetos
+1012,Ana,1700,Curitiba,Ativo,2026-02-14,Software,TI
+1013,Juliana,2800,São Paulo,Ativo,2026-02-18,Hardware,Infra
+1014,Lucas,1200,,Inativo,2026-02-20,Consultoria,Projetos
+1015,,,,Inativo,,,
+1016,Carlos,2900,São Paulo,Ativo,2026-03-01,Hardware,Infra
+1017,Mariana,3100,Rio de Janeiro,Ativo,2026-03-03,Software,TI
+1018,Fernanda,,Belo Horizonte,Ativo,2026-03-08,Consultoria,Projetos
+1019,Paulo,2600,,Ativo,2026-03-11,Hardware,Infra
+1020,Camila,2300,Florianópolis,Ativo,2026-03-15,Software,TI
