@@ -59,6 +59,8 @@ def analisar_colunas(df):
 
 def analisar_dataframe(df):
 
+    power_query_sugestoes = []
+
     resultado = {}
 
     resultado["linhas"] = len(df)
@@ -117,14 +119,61 @@ def analisar_dataframe(df):
     )
 
     resultado["sugestoes"] = gerar_sugestoes(
-    resultado
-)   
-    
+        resultado
+    )
+
+    # =====================
+    # POWER QUERY ADVISOR
+    # =====================
+
+    if resultado["duplicados"] > 0:
+
+        power_query_sugestoes.append(
+"""
+Table.Distinct(
+    Fonte
+)
+"""
+        )
+
+    for coluna, percentual in resultado[
+        "percentual_nulos"
+    ].items():
+
+        if percentual >= 70:
+
+            power_query_sugestoes.append(
+f"""
+Table.RemoveColumns(
+    Fonte,
+    {{"{coluna}"}}
+)
+"""
+            )
+
+        elif percentual >= 20:
+
+            power_query_sugestoes.append(
+f"""
+Table.SelectRows(
+    Fonte,
+    each [{coluna}] <> null
+)
+"""
+            )
+
+    resultado[
+        "power_query_sugestoes"
+    ] = power_query_sugestoes
+
     return resultado
 
 def gerar_sugestoes(resultado):
+    
+    
 
     sugestoes = []
+
 
     perfil = resultado["perfil_colunas"]
 
