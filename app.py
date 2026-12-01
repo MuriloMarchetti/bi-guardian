@@ -294,7 +294,7 @@ with tab2:
 
     porta = st.text_input(
         "Porta",
-        value="5432" if tipo_banco == "PostgreSQL" else "3306"
+        value="5555" if tipo_banco == "PostgreSQL" else "5555"
     )
 
     banco = st.text_input(
